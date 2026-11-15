@@ -30,21 +30,10 @@ export interface AddonCTA {
 }
 
 export type AddonValue
-  = | string
-    | AddonBanner
-    | AddonMobileApp
-    | AddonVideoConference
-    | AddonCTA
-    | AddonLogo
+  = string | AddonBanner | AddonMobileApp | AddonVideoConference | AddonCTA | AddonLogo
 
 export type Addon
-  = | 'banner'
-    | 'disclaimer'
-    | 'hangouts'
-    | 'videoConference'
-    | 'mobileApp'
-    | 'cta'
-    | 'logo'
+  = 'banner' | 'disclaimer' | 'googleMeet' | 'videoConference' | 'mobileApp' | 'cta' | 'logo'
 
 export type Basic = 'text' | 'link' | 'email' | 'phone' | 'image'
 export type AvatarShape = 'square' | 'round' | 'rounded-corner'
@@ -62,6 +51,7 @@ export type Social
     | 'dribbble'
     | 'behance'
     | 'github'
+    | 'googleMeet'
     | 'gitlab'
     | 'stackoverflow'
     | 'xing'
@@ -94,7 +84,7 @@ export type Social
     | 'rss'
     | 'google-business'
 
-export type VideoConference = 'skype' | 'hangouts' | 'zoom'
+export type VideoConference = 'skype' | 'hangouts' | 'zoom' | 'googleMeet'
 
 export interface AddonTool {
   label: string

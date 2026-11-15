@@ -101,7 +101,7 @@ export function useTemplateData() {
         isNew: false,
         value: {
           text: 'Meet me on Google Hangouts',
-          type: 'hangouts',
+          type: 'googleMeet',
           link: '',
         },
       },

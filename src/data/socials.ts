@@ -15,6 +15,7 @@ export const socials: SocialData[] = [
   { name: 'YouTube', icon: 'youtube' },
   { name: 'Skype', icon: 'skype' },
   { name: 'Hangouts', icon: 'hangouts' },
+  { name: 'Google Meet', icon: 'googleMeet' },
   { name: 'Zoom', icon: 'zoom' },
   { name: 'Teams', icon: 'teams' },
   { name: 'Whereby', icon: 'whereby' },

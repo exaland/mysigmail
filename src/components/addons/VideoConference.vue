@@ -4,6 +4,7 @@ import type { AddonVideoConference } from '@/composables/signatures/types'
 const { getAddonValue, patchAddonValue } = useSignatures()
 
 const options = [
+  { label: 'Google Meet', value: 'googleMeet' },
   { label: 'Hangouts', value: 'hangouts' },
   { label: 'Skype', value: 'skype' },
   { label: 'Zoom', value: 'zoom' },

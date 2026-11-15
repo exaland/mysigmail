@@ -17,12 +17,14 @@ const { getAddonValue } = useSignatures()
 
 const COLORS = {
   hangouts: '#03B066',
+  googleMeet: '#03B066',
   skype: '#00BEF8',
   zoom: '#259DFF',
 }
 
 const LOGOS = {
   hangouts: '/assets/icons/hangouts.png',
+  googleMeet: '/assets/icons/googleMeet.png',
   skype: '/assets/icons/skype.png',
   zoom: '/assets/icons/zoom.png',
 }

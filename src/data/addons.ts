@@ -33,9 +33,9 @@ export const addons: AddonTool[] = [
     type: 'videoConference',
     isNew: false,
     value: {
-      type: 'hangouts',
-      text: 'Meet me on Google Hangouts',
-      link: '',
+      type: 'googleMeet',
+      text: 'Join the meeting',
+      link: 'https://example.com',
     },
   },
   {
