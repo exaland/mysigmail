@@ -26,6 +26,12 @@ export const main = [
     icon: UilCreateDashboard,
   },
   {
+    name: 'Presets',
+    path: '/presets',
+    icon: UilPostcard,
+
+  },
+  {
     name: 'Templates',
     path: '/templates',
     icon: UilPostcard,

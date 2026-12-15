@@ -4,6 +4,7 @@
   <div
     data-layout-default
     class="h-screen grid grid-cols-[85px_550px_1fr] grid-rows-[50px_1fr]"
+    :class="{ 'presets-layout': $route.path === '/presets' }"
   >
     <Header class="col-span-3 border-b" />
     <Sidebar class="border-r overflow-y-auto" />
@@ -11,7 +12,10 @@
       data-main
       class="px-6 py-4 overflow-y-auto"
     >
-      <div class="mb-4">
+      <div
+        v-if="$route.path !== '/presets'"
+        class="mb-4"
+      >
         <h1 class="text-2xl font-semibold leading-thin mb-2">
           {{ $route.meta.title }}
         </h1>

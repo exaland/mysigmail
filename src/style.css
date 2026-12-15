@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -158,5 +158,11 @@
 
   .desc {
     @apply text-sm text-muted-foreground;
+  }
+}
+
+@media (min-width: 1051px) {
+  [data-layout-default].presets-layout {
+    grid-template-columns: 85px minmax(520px, 34%) minmax(0, 1fr);
   }
 }
