@@ -1,46 +1,20 @@
 <script setup lang="ts">
-import { presets } from '@/data/presets'
+import { galleryPresets } from '@/data/preset-gallery'
 import { clone } from '@/utils'
 
 const { installed } = useSignatures()
 
-const categories = [
-  'Business',
-  'Business',
-  'Sales',
-  'Creative',
-  'Marketing',
-  'Sales',
-  'Education',
-  'Education',
-  'Sales',
-  'Business',
-  'Food',
-]
+const selectedPreset = computed(() => (installed.value as (typeof galleryPresets)[number]).presetId)
 
-const selectedPreset = computed(() => (installed.value as (typeof presets)[number]).presetName)
-
-function applyPreset(preset: (typeof presets)[number]) {
-  const signature = clone(preset)
-  const avatar = signature.tools.basic.find(item => item.type === 'image')
-  if (avatar && String(avatar.value).startsWith('undefined/'))
-    avatar.value = '/assets/avatar.png'
-
-  signature.tools.addons.forEach((addon) => {
-    if (addon.type === 'banner' && addon.value.image.startsWith('undefined/'))
-      addon.value.image = '/assets/mysigmail-promo-banner.png'
-  })
-
-  installed.value = signature
+function applyPreset(preset: (typeof galleryPresets)[number]) {
+  installed.value = clone(preset)
 }
 
-function field(preset: (typeof presets)[number], label: string) {
+function field(preset: (typeof galleryPresets)[number], label: string) {
   return String(preset.tools.basic.find(item => item.label === label)?.value || '')
 }
 
-function initial(preset: (typeof presets)[number]) {
-  return field(preset, 'Full Name').charAt(0).toUpperCase() || 'M'
-}
+const templateNumber = (name: string) => name.replace('SignatureTemplate', '')
 </script>
 
 <template>
@@ -51,42 +25,64 @@ function initial(preset: (typeof presets)[number]) {
           <h1>Presets</h1>
           <p>Choose a ready-made signature and customize it with your details.</p>
         </div>
-        <span>{{ presets.length }} presets</span>
+        <span>{{ galleryPresets.length }} presets</span>
       </div>
 
       <div class="presets-grid">
         <button
-          v-for="(preset, index) in presets"
-          :key="preset.presetName"
+          v-for="preset in galleryPresets"
+          :key="preset.presetId"
           type="button"
           class="preset-card"
-          :class="{ 'preset-card-selected': selectedPreset === preset.presetName }"
-          :aria-pressed="selectedPreset === preset.presetName"
+          :class="{ 'preset-card-selected': selectedPreset === preset.presetId }"
+          :aria-pressed="selectedPreset === preset.presetId"
           @click="applyPreset(preset)"
         >
           <div class="preset-thumbnail">
-            <div class="preset-paper">
-              <span
-                class="preset-avatar"
-                :style="{ backgroundColor: preset.tools.options.mainColor }"
-              >{{ initial(preset) }}</span>
-              <div class="preset-details">
-                <strong>{{ field(preset, 'Full Name') }}</strong>
-                <span>{{ field(preset, 'Job Title') }} · {{ field(preset, 'Company') }}</span>
-                <span :style="{ color: preset.tools.options.mainColor }">{{
-                  field(preset, 'Website')
-                }}</span>
-                <span>{{ field(preset, 'Email') }}</span>
-                <span>{{ field(preset, 'Phone') }}</span>
+            <div
+              class="preset-paper"
+              :class="`preset-paper-${templateNumber(preset.name)}`"
+              :style="{ '--preset-color': preset.tools.options.mainColor }"
+            >
+              <div class="preset-main">
+                <img
+                  class="preset-avatar"
+                  :src="field(preset, 'Avatar')"
+                  alt=""
+                >
+                <div class="preset-details">
+                  <strong>{{ field(preset, 'Full Name') }}</strong>
+                  <span>{{ field(preset, 'Job Title') }} · {{ preset.company }}</span>
+                  <span>{{ field(preset, 'Website') }} · {{ field(preset, 'Email') }}</span>
+                  <span>{{ field(preset, 'Phone') }}</span>
+                </div>
+              </div>
+              <div
+                v-if="preset.feature === 'banner'"
+                class="preset-feature preset-banner"
+              >
+                <b>SUPER SALE</b><span>Discover our latest offer →</span>
+              </div>
+              <div
+                v-else-if="preset.feature === 'event'"
+                class="preset-feature preset-event"
+              >
+                <b>LIVE EVENT</b><span>Reserve your spot →</span>
+              </div>
+              <div
+                v-else-if="preset.feature === 'cta'"
+                class="preset-cta"
+              >
+                Get in touch →
               </div>
             </div>
           </div>
           <div class="preset-info">
-            <strong>{{ field(preset, 'Job Title') || preset.label }}</strong>
-            <span class="preset-company">{{ field(preset, 'Company') }}</span>
+            <strong>{{ preset.title }}</strong>
+            <span class="preset-company">{{ preset.company }}</span>
             <div class="preset-tags">
-              <span>{{ categories[index] }}</span>
-              <span>{{ preset.label.replace('Preset', 'Template') }}</span>
+              <span>{{ preset.category }}</span>
+              <span>Template #{{ templateNumber(preset.name) }}</span>
             </div>
           </div>
         </button>
@@ -158,44 +154,99 @@ function initial(preset: (typeof presets)[number]) {
 }
 .preset-paper {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
   width: 100%;
   max-width: 300px;
-  min-height: 112px;
-  padding: 12px;
+  height: 128px;
+  padding: 9px;
   overflow: hidden;
   border-radius: 7px;
   background: white;
   color: #141b2a;
   box-shadow: 0 1px 5px #0001;
 }
+.preset-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
 .preset-avatar {
-  display: grid;
   flex: none;
-  place-items: center;
-  width: 54px;
-  height: 54px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  color: white;
-  font-size: 22px;
-  font-weight: 700;
+  object-fit: cover;
 }
 .preset-details {
   display: flex;
   flex-direction: column;
   min-width: 0;
   gap: 2px;
-  font-size: 8px;
+  font-size: 7px;
   line-height: 1.25;
 }
 .preset-details strong {
-  font-size: 11px;
+  color: var(--preset-color);
+  font-size: 10px;
 }
 .preset-details span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.preset-feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 8px;
+  font-size: 8px;
+}
+.preset-feature b {
+  font-size: 12px;
+}
+.preset-banner {
+  background: #ffe34e;
+  color: #142037;
+}
+.preset-event {
+  background: #fff0e9;
+  color: #ad4b24;
+}
+.preset-cta {
+  align-self: flex-start;
+  padding: 4px 7px;
+  border: 1px solid var(--preset-color);
+  color: var(--preset-color);
+  font-size: 8px;
+  font-weight: 700;
+}
+.preset-paper-6,
+.preset-paper-7 {
+  background: #141924;
+  color: white;
+}
+.preset-paper-6 .preset-details strong,
+.preset-paper-7 .preset-details strong {
+  color: white;
+}
+.preset-paper-8,
+.preset-paper-9 {
+  background: #fff8f0;
+}
+.preset-paper-3 .preset-main,
+.preset-paper-5 .preset-main {
+  padding-bottom: 7px;
+  border-bottom: 5px solid var(--preset-color);
+}
+.preset-paper-2 .preset-main,
+.preset-paper-4 .preset-main {
+  padding-left: 6px;
+  border-left: 4px solid var(--preset-color);
 }
 .preset-info {
   display: flex;
