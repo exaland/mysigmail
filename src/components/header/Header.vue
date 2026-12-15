@@ -35,13 +35,13 @@ const open = ref(false)
           <div class="flex flex-col gap-2">
             <UiButton as-child>
               <a
-                href="https://paypal.me/antongithub"
+                href="https://paypal.me/exaland"
                 target="_blank"
               > PayPal </a>
             </UiButton>
             <UiButton as-child>
               <a
-                href="https://opencollective.com/masscode"
+                href="https://opencollective.com/exaland"
                 target="_blank"
               > Open Collective </a>
             </UiButton>
