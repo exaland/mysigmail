@@ -30,6 +30,13 @@ const routes = [
     },
   },
   {
+    path: '/presets',
+    component: () => import('@/views/Presets.vue'),
+    meta: {
+      title: 'Presets',
+    },
+  },
+  {
     path: '/templates',
     component: () => import('@/views/Templates.vue'),
     meta: {
